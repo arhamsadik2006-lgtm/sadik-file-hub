@@ -53,10 +53,10 @@ const STUDIO_FRAGMENT = /* glsl */ `
     float travel = 1.7;
     vec3 p = origin + direction * travel;
 
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < 8; i++) {
       p = origin + direction * travel;
-      float d = (p.z - fold(p.xy)) * 0.68;
-      if (d < 0.002) break;
+      float d = (p.z - fold(p.xy)) * 0.78;
+      if (d < 0.003) break;
       travel += d;
     }
 
@@ -73,11 +73,11 @@ const STUDIO_FRAGMENT = /* glsl */ `
     float diffuse = max(dot(normal, light), 0.0);
 
     float shadow = 1.0;
-    float s = 0.07;
-    for (int i = 0; i < 6; i++) {
+    float s = 0.09;
+    for (int i = 0; i < 3; i++) {
       vec3 q = p + light * s;
       shadow = min(shadow, 5.0 * (q.z - fold(q.xy)) / s);
-      s += 0.11;
+      s += 0.19;
     }
     shadow = clamp(shadow, 0.0, 1.0);
 
@@ -649,7 +649,7 @@ export default function LiquidGlassScene({ onUnavailable }) {
     let fanScale = 1;
     let fanSpacing = 1.24;
     let heroY = 0.75;
-    let pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+    let pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.35);
     const tangent = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
 
     const resize = () => {
@@ -658,7 +658,7 @@ export default function LiquidGlassScene({ onUnavailable }) {
       const aspect = viewportWidth / viewportHeight;
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(viewportWidth, viewportHeight, false);
-      const studioScale = mobile ? 0.42 : 0.5;
+      const studioScale = mobile ? 0.35 : 0.42;
       studioTarget.setSize(
         Math.max(2, Math.round(viewportWidth * Math.min(pixelRatio, 1.25) * studioScale)),
         Math.max(2, Math.round(viewportHeight * Math.min(pixelRatio, 1.25) * studioScale))
@@ -701,10 +701,15 @@ export default function LiquidGlassScene({ onUnavailable }) {
     let sampleTime = 0;
     let sampleCount = 0;
     let warmup = 0;
+    let frameIndex = 0;
 
     const render = () => {
       frame = requestAnimationFrame(render);
+      if (document.hidden) return;
+      frameIndex += 1;
       const rawDelta = clock.getDelta();
+      // When scrolled past the hero, update ambient 3D background at ~30fps so file-grid scrolling stays locked at 60fps.
+      if (window.scrollY > viewportHeight * 1.35 && frameIndex % 2 === 1) return;
       const delta = Math.min(rawDelta, 0.05);
       if (!reduced) time += delta;
       intro += delta;

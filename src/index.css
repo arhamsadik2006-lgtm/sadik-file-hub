@@ -144,14 +144,18 @@
     opacity: 1;
   }
 
-  /* Chromium can run SVG displacement inside backdrop-filter. */
+  /* Keep pure GPU-accelerated liquid glass on cards/pills for buttery 60fps scrolling on all devices. */
   .refract .liquid-glass,
   .refract .liquid-glass-pill {
-    backdrop-filter: url(#liquid-refract) blur(2px) saturate(1.65) brightness(1.05);
+    backdrop-filter: blur(8px) saturate(1.7) brightness(1.05);
+    -webkit-backdrop-filter: blur(8px) saturate(1.7) brightness(1.05);
+    will-change: transform;
   }
 
   .refract .liquid-glass-card {
-    backdrop-filter: url(#liquid-soft) blur(2.5px) saturate(1.6) brightness(1.04);
+    backdrop-filter: blur(8px) saturate(1.65) brightness(1.04);
+    -webkit-backdrop-filter: blur(8px) saturate(1.65) brightness(1.04);
+    contain: layout style paint;
   }
 
   .btn-ink {
