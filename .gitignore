@@ -1,0 +1,10 @@
+node_modules/
+dist/
+uploads/
+reference.mp4
+ref_frames/
+claude_response.md
+call_claude.py
+meta.json
+verify_*.png
+.DS_Store
