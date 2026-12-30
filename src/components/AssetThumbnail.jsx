@@ -408,10 +408,12 @@ export function drawAssetArt(ctx, w, h, format, seed = 1, t = 0, px = 0, py = 0)
 
 export default function AssetThumbnail({ file, className = '', interactive = true }) {
   const canvasRef = useRef(null);
-  const { id, format, title } = file;
+  const { id, format, title, thumbnailUrl } = file;
 
   useEffect(() => {
+    if (thumbnailUrl) return undefined;
     const canvas = canvasRef.current;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
     const seed = seedFrom(id || title);
@@ -486,7 +488,18 @@ export default function AssetThumbnail({ file, className = '', interactive = tru
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerleave', leave);
     };
-  }, [id, format, title, interactive]);
+  }, [id, format, title, interactive, thumbnailUrl]);
+
+  if (thumbnailUrl) {
+    return (
+      <img
+        src={thumbnailUrl}
+        alt={title || 'Project preview'}
+        loading="lazy"
+        className={`block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${className}`}
+      />
+    );
+  }
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`block h-full w-full ${className}`} />;
 }
