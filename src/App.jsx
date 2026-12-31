@@ -94,9 +94,6 @@ function BottomDock({ folder, onFolder, onSearch, onAdmin }) {
         ))}
         <span aria-hidden="true" className="mx-0.5 h-7 w-px bg-ink/20" />
         <DockItem mouseX={mouseX} icon={Search} label="Search" onClick={onSearch} />
-        <span className="hidden sm:block">
-          <DockItem mouseX={mouseX} icon={Upload} label="Upload" onClick={onAdmin} />
-        </span>
       </LensGlass>
     </motion.nav>
   );
@@ -341,17 +338,9 @@ export default function App() {
           </a>
           <nav aria-label="Main" className="pointer-events-auto">
             <LensGlass radius={26} edge={10} strength={44} className="flex h-[52px] items-center gap-1 bg-white/45 px-1.5">
-              <a href="#files" className="grid h-10 place-items-center rounded-full px-4 font-semibold tracking-[-0.02em] transition-colors hover:bg-white/80">
+              <a href="#files" className="grid h-10 place-items-center rounded-full px-5 font-semibold tracking-[-0.02em] transition-colors hover:bg-white/80">
                 Files
               </a>
-              <button
-                type="button"
-                onClick={() => setAdminOpen(true)}
-                className="flex h-10 items-center gap-2 rounded-full bg-ink px-4 font-semibold tracking-[-0.02em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
-              >
-                <Lock size={15} strokeWidth={2.3} />
-                Admin
-              </button>
             </LensGlass>
           </nav>
         </div>
