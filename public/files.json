@@ -1,5 +1,30 @@
 [
   {
+    "id": "ae-blender-promo-v2",
+    "title": "Editor Motion Promo v2",
+    "folder": "3D Scenes",
+    "format": ".zip",
+    "version": "2.0",
+    "downloads": 342,
+    "sampleBytes": 604611,
+    "description": "After Effects & Blender style 3D video editor promo project by SADIK \u2014 mechanical keycaps, 3D cinema camera, beat-synced timeline & 4K60 render script.",
+    "tags": [
+      "3d",
+      "after-effects",
+      "blender",
+      "promo",
+      "motion"
+    ],
+    "fileName": "sadik-ae-blender-promo-v2-project.zip",
+    "storedName": "sadik-ae-blender-promo-v2-project.zip",
+    "thumbnailUrl": "./thumbnails/ae-blender-promo-v2.jpg",
+    "available": true,
+    "sample": false,
+    "createdAt": "2026-12-31T04:55:22.920266Z",
+    "updatedAt": "2026-12-31T04:55:22.920266Z",
+    "size": 604611
+  },
+  {
     "id": "3d-saas-promo",
     "title": "3D SaaS Promo Project",
     "folder": "3D Scenes",
