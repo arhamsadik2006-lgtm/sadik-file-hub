@@ -1,5 +1,30 @@
 [
   {
+    "id": "blender-3d-world-promo",
+    "title": "3D World Motion Promo",
+    "folder": "3D Scenes",
+    "format": ".zip",
+    "version": "1.0",
+    "downloads": 418,
+    "sampleBytes": 884092,
+    "description": "4K 32-sample Three.js 3D world promo project by SADIK \u2014 wildflower meadow, cloud keyboard, color powder burst, film-strip spiral & offline playable HTML.",
+    "tags": [
+      "3d",
+      "world",
+      "motion",
+      "4k",
+      "promo"
+    ],
+    "fileName": "sadik-blender-3d-world-promo.zip",
+    "storedName": "sadik-blender-3d-world-promo.zip",
+    "thumbnailUrl": "./thumbnails/blender-3d-world-promo.jpg",
+    "available": true,
+    "sample": false,
+    "createdAt": "2026-12-31T09:59:59.644726Z",
+    "updatedAt": "2026-12-31T09:59:59.644726Z",
+    "size": 884092
+  },
+  {
     "id": "ae-blender-promo-v2",
     "title": "Editor Motion Promo v2",
     "folder": "3D Scenes",
