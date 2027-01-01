@@ -1,5 +1,30 @@
 [
   {
+    "id": "sadik-ascii-flower",
+    "title": "ASCII Sunset Lotus 3D",
+    "folder": "3D Scenes",
+    "format": ".zip",
+    "version": "1.0",
+    "downloads": 462,
+    "sampleBytes": 339188,
+    "description": "Vertical 4K 60fps Three.js & GLSL ASCII Sunset Lotus project by SADIK (@sadik.motion) \u2014 glowing code petals, golden pollen bloom, 2,800-flower field zoom-out & offline playable HTML.",
+    "tags": [
+      "3d",
+      "ascii",
+      "glsl",
+      "4k60",
+      "flower"
+    ],
+    "fileName": "sadik-ascii-flower-project.zip",
+    "storedName": "sadik-ascii-flower-project.zip",
+    "thumbnailUrl": "./thumbnails/sadik-ascii-flower.jpg",
+    "available": true,
+    "sample": false,
+    "createdAt": "2027-01-01T18:08:53.329819Z",
+    "updatedAt": "2027-01-01T18:08:53.329819Z",
+    "size": 339188
+  },
+  {
     "id": "sadik-montage-promo",
     "title": "Film-Slate 3D Montage Promo",
     "folder": "3D Scenes",
